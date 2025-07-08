@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+{% block title %}Home - Face Recognition App{% endblock %}
+{% block content %}
+<style>
+.hero-bg {
+  background: linear-gradient(120deg, #232526 0%, #414345 100%);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 24px rgba(30,40,90,0.18);
+  position: relative;
+  overflow: hidden;
+}
+.hero-corner {
+  position: absolute;
+  z-index: 0;
+}
+.hero-corner.top-left {
+  top: -60px;
+  left: -60px;
+  width: 180px;
+  opacity: 0.25;
+}
+.hero-corner.bottom-right {
+  bottom: -60px;
+  right: -60px;
+  width: 220px;
+  opacity: 0.18;
+}
+.feature-cards-stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  max-width: 1000px;
+  margin: 3rem auto 0 auto;
+  position: relative;
+}
+.feature-card-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #23272a 80%, #2c3e50 100%);
+  color: #f8f9fa;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37), 0 2px 16px #111;
+  padding: 2.5rem 3rem;
+  width: 900px;
+  max-width: 95vw;
+  min-height: 220px;
+  border: 1.5px solid #444;
+  margin: 2rem auto;
+  justify-content: center;
+  opacity: 0.3;
+  transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+  position: relative;
+}
+.feature-card-step.active {
+  opacity: 1;
+  z-index: 2;
+  animation: fadeIn 0.5s;
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.47), 0 4px 24px #222;
+  transform: scale(1.03);
+}
+.feature-card-step:hover {
+  box-shadow: 0 16px 48px 0 rgba(31, 38, 135, 0.57), 0 6px 32px #222;
+  transform: scale(1.04);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95);}
+  to { opacity: 1; transform: scale(1);}
+}
+.feature-card-step h3 {
+  margin-bottom: 0.7rem;
+  color: #6cb4ff;
+  font-size: 2.4rem;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.feature-card-step p {
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 1.35rem;
+  line-height: 2.0;
+  margin-top: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+.stepper-controls {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.stepper-btn {
+  background: #444;
+  color: #f8f9fa;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.stepper-btn:disabled {
+  background: #222;
+  color: #888;
+  cursor: not-allowed;
+}
+@media (max-width: 1000px) {
+  .feature-card-step { width: 98vw; padding: 1.5rem 0.5rem; }
+}
+@media (max-width: 700px) {
+  .feature-card-step { flex-direction: column; text-align: center; min-height: 300px; }
+}
+</style>
+<div class="py-5 hero-bg">
+  <!-- Decorative SVG corners -->
+  <svg class="hero-corner top-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="#4e54c8" d="M44.8,-67.7C58.2,-60.2,68.7,-48.2,75.2,-34.6C81.7,-21,84.2,-5.8,80.2,7.7C76.2,21.2,65.7,33,54.1,44.2C42.5,55.4,29.8,66,14.2,73.2C-1.4,80.4,-19.9,84.2,-34.2,77.2C-48.5,70.2,-58.6,52.4,-65.2,35.1C-71.8,17.8,-74.9,0.9,-71.2,-14.2C-67.5,-29.3,-57,-42.6,-44.2,-50.7C-31.4,-58.8,-15.7,-61.7,-0.2,-61.5C15.3,-61.3,30.6,-58.2,44.8,-67.7Z" transform="translate(100 100)"/></svg>
+  <svg class="hero-corner bottom-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="#8f94fb" d="M44.8,-67.7C58.2,-60.2,68.7,-48.2,75.2,-34.6C81.7,-21,84.2,-5.8,80.2,7.7C76.2,21.2,65.7,33,54.1,44.2C42.5,55.4,29.8,66,14.2,73.2C-1.4,80.4,-19.9,84.2,-34.2,77.2C-48.5,70.2,-58.6,52.4,-65.2,35.1C-71.8,17.8,-74.9,0.9,-71.2,-14.2C-67.5,-29.3,-57,-42.6,-44.2,-50.7C-31.4,-58.8,-15.7,-61.7,-0.2,-61.5C15.3,-61.3,30.6,-58.2,44.8,-67.7Z" transform="translate(100 100)"/></svg>
+  <div class="container text-center text-white position-relative" style="z-index:1;">
+    <img src="https://img.icons8.com/ios-filled/100/ffffff/face-id.png" width="80" height="80" class="mb-3"/>
+    <h1 class="display-4 fw-bold mb-3">Welcome to FaceRecog!</h1>
+    <p class="lead mb-4">FaceRecog is your all-in-one platform for face recognition, friend management, and secure photo sharing.<br>
+      <span class="fw-semibold">Features:</span>
+      <ul class="list-unstyled d-inline-block text-start mt-2 mb-4" style="max-width: 500px;">
+        <li>• Train your own face models with just a few images and any name you choose.</li>
+        <li>• Predict faces in photos and share them securely with friends.</li>
+        <li>• Real-time chat with friends.</li>
+        <li>• Manage your friends, accept requests, and build your private network.</li>
+        <li>• Download all received photos in one click, and clear your data anytime.</li>
+      </ul>
+    </p>
+  </div>
+</div>
+
+<div class="facerecog-section">
+  <!-- Your Facerecog content here -->
+</div>
+
+<div class="feature-cards-stepper">
+  <div class="feature-card-step active">
+    <h3>🧑‍💻 Train</h3>
+    <p>
+      Upload your own face photos to the system. The more varied your images (different angles, lighting, expressions), the better the face recognition model will learn to identify you accurately. This step is essential for personalizing the recognition system to your unique features.
+    </p>
+  </div>
+  <div class="feature-card-step">
+    <h3>🔍 Predict</h3>
+    <p>
+      Use this feature to upload a new photo and let the system recognize faces in it. The model will compare detected faces with those it has been trained on and display the results, helping you identify people in your images instantly.
+    </p>
+  </div>
+  <div class="feature-card-step">
+    <h3>👥 Friends</h3>
+    <p>
+      Manage your friends list here. You can add new friends, view their profiles, and see which friends are recognized in uploaded photos. This helps you keep track of your social circle within the app.
+    </p>
+  </div>
+  <div class="feature-card-step">
+    <h3>📥 Inbox</h3>
+    <p>
+      Check your inbox for the photos send by your friends.
+    </p>
+  </div>
+  <div class="feature-card-step">
+    <h3>💬 Chat</h3>
+    <p>
+      Communicate in real time with your friends. Simply stay in touch—all within the secure environment of the app.
+    </p>
+  </div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.feature-card-step');
+  let current = 0;
+  let inCardMode = false;
+  let scrolling = false;
+
+  function isCardCentered(card) {
+    const rect = card.getBoundingClientRect();
+    const cardCenter = rect.top + rect.height / 2;
+    const viewportCenter = window.innerHeight / 2;
+    // Allow a larger margin for 'centered'
+    return Math.abs(cardCenter - viewportCenter) < 100;
+  }
+
+  function scrollToCard(idx) {
+    scrolling = true;
+    cards[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { scrolling = false; }, 500);
+  }
+
+  function updateCards() {
+    cards.forEach((card, idx) => {
+      card.classList.toggle('active', idx === current);
+    });
+  }
+
+  function handleScroll(e) {
+    if (scrolling) return;
+    // If not in card mode, do nothing special
+    if (!inCardMode) return;
+
+    if (e.deltaY > 0 && current < cards.length - 1) {
+      current++;
+      updateCards();
+      scrollToCard(current);
+      e.preventDefault();
+    } else if (e.deltaY < 0 && current > 0) {
+      current--;
+      updateCards();
+      scrollToCard(current);
+      e.preventDefault();
+    }
+    // If at first or last card, allow normal scroll out
+  }
+
+  // Listen for scroll to activate/deactivate card mode
+  function checkCardMode() {
+    let found = false;
+    cards.forEach((card, idx) => {
+      if (isCardCentered(card)) {
+        inCardMode = true;
+        current = idx;
+        updateCards();
+        found = true;
+      }
+    });
+    if (!found) {
+      inCardMode = false;
+      // If above the first card, always show the first card as active
+      const firstCardRect = cards[0].getBoundingClientRect();
+      if (firstCardRect.top > 0) {
+        current = 0;
+        updateCards();
+      } else {
+        // If scrolled past all cards, hide all
+        cards.forEach(card => card.classList.remove('active'));
+      }
+    }
+  }
+
+  // Initial setup
+  window.addEventListener('load', () => {
+    updateCards();
+    checkCardMode();
+  });
+
+  window.addEventListener('scroll', () => {
+    if (!scrolling) checkCardMode();
+  });
+
+  window.addEventListener('wheel', handleScroll, { passive: false });
+
+  // Optional: Arrow key navigation
+  document.addEventListener('keydown', (e) => {
+    if (!inCardMode) return;
+    if (e.key === 'ArrowDown' && current < cards.length - 1) {
+      current++;
+      updateCards();
+      scrollToCard(current);
+      e.preventDefault();
+    }
+    if (e.key === 'ArrowUp' && current > 0) {
+      current--;
+      updateCards();
+      scrollToCard(current);
+      e.preventDefault();
+    }
+  });
+</script>
+
+<!-- About Me Section (Developer) -->
+<div style="display: flex; align-items: center; background: #181a1b; border-radius: 12px; box-shadow: 0 2px 8px #111; margin: 3rem auto 0 auto; max-width: 800px; padding: 2rem;">
+  <!-- Photo Area (Rectangle) -->
+  <div style="flex: 0 0 160px; display: flex; justify-content: center; align-items: center;">
+    <!-- Replace 'your_photo.jpg' with your actual photo filename -->
+    <img src="/static/your_photo.jpg" alt="Subhradip Nandi" style="width: 120px; height: 160px; object-fit: cover; border-radius: 10px; border: 3px solid #444; background: #23272a;">
+  </div>
+  <!-- Description Area -->
+  <div style="flex: 1; margin-left: 2rem; color: #f8f9fa;">
+    <h2 style="margin-top: 0;">Developer</h2>
+    <h3 style="margin-bottom: 0.5rem;">Subhradip Nandi</h3>
+    <p style="margin: 0; color: #b0b3b8;">Computer Science and Engineering Student</p>
+    <p style="margin-top: 1rem;">
+      I am a passionate Computer Science and Engineering student with a keen interest in <b>Machine Learning</b>, <b>Deep Learning</b>, and <b>Web Development</b>. I love exploring new technologies and enjoy building intelligent systems and innovative web applications that solve real-world problems.
+    </p>
+  </div>
+</div>
+
+<!-- Footer Section -->
+<footer style="background: #181a1b; color: #b0b3b8; text-align: center; padding: 2rem 0 1rem 0; margin-top: 3rem; border-top: 1px solid #23272a;">
+  <h3 style="color: #f8f9fa; margin-bottom: 1rem;">Contact Me</h3>
+  <p style="margin: 0.5rem 0;">Email: <a href="mailto:nandisubhradip01@gmail.com" style="color: #6cb4ff; text-decoration: none;">nandisubhradip01@gmail.com</a></p>
+  <p style="margin: 0.5rem 0;">GitHub: <a href="https://github.com/codingplugin" target="_blank" style="color: #6cb4ff; text-decoration: none;">@codingplugin</a></p>
+  <p style="margin: 0.5rem 0;">Instagram: <a href="https://www.instagram.com/subhradip080/" target="_blank" style="color: #6cb4ff; text-decoration: none;">@subhradip080</a></p>
+</footer>
+{% endblock %} 
