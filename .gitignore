@@ -2,3 +2,5 @@ app2/uploads/
 app2/static/shared_photos/
 app2/face_models/
 app2/users.db
+
+__pycache__/
